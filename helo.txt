@@ -1,0 +1,130 @@
+Vm-vm ping
+Ip a
+Ping ip
+Sudo apt update
+Sudo apt install openssh-server -y
+Sudo systemctl start ssh
+Sudo systemctl status ssh
+Create a file
+Nano file
+Scp file_name tce@ipofvm2:/home/tce
+Cat file (vm2)
+KVM Installation
+Sudo apt install virt-manager -y (INSTALLATION)
+Cd downloads
+ls
+Image conversion
+Sudo qemu-img convert -0 vdi kali-linux-2025.3-qemu-amd64.qcow2 kali.vdi -p
+Sudo qemu-img convert -0 vpc kali-linux-2025.3-qemu-amd64.qcow2 kali.vhd -p
+Sudo qemu-img convert -0 raw kali-linux-2025.3-qemu-amd64.qcow2 kali.img -p
+Image resize
+Sudo qemu-img resize kali-linux-2025.3-qemu-amd64.qcow2 +1G
+Storage Virtualization
+Sudo -s
+Apt install lvm2
+Pvdisplay
+Lvdisplay
+Vgdisplay
+Fdisk -l
+pvcreate /dev/sdb
+vgcreate cloud-vg /dev/sdb
+lvcreate -L 10G -n data cloud-vg
+mkfs.ext4 /dev/cloud-vg/data
+mkdir /mnt/data
+mount /dev/cloud-vg/data /mnt/data
+df -h
+lvresize --size +1G cloud-vg/data
+resize2fs /dev/mapper/cloud--vg-data
+df -h
+
+Linux bridge
+
+Sudo apt install bridge-utils
+Sudo brctl addbr name
+Sudo ifconfig
+Sudo brctl addif name h
+Sudo ifconfig h 0
+Sudo ifconfig name ip getmask 255.255.255.0
+Sudo route add default gw ip dev name
+Sudo route -n
+Sudo brctl show
+
+Openvswitch
+
+sudo apt update
+sudo apt install openvswitch-switch -y
+sudo systemctl start openvswitch-switch 
+sudo systemctl enable openvswitch-switch
+sudo ovs-vsctl add-br ovs-br0x
+sudo ovs-vsctl add-port ovs-br0 enp0s3
+sudo ovs-vsctl show
+
+Openstack
+Openstack installation git
+Openstack installation localconfig
+
+Or
+Link : https://share.google/UzsIKWhvCDSms0ut5
+1.Sudo apt update -----do not give upgrade
+2. Sudo snap install microstack –classic –edge
+3. Sudo microstack init –auto –control    -> will give waiting for ip- note down the given ip
+-Last sentence marked microstack as initialized on usccefuul installation
+4. Microstack.openstack endpoint list
+
+To check http://ip put in browser- will show warning click advanced-proceed – dashboard visible-
+
+5.sudo cat /var/snap/microstack/common/etc/microstack.rc
+
+This command will give username,pass use this for website dashboard
+
+Click project->compute->images->create img->give name->img path(qemu extracted file)( if qemu directly not working na convert it into raw(use the command))
+
+6.sudo microstack.openstack image create \
+
+7. microstack.openstack image list
+
+Also show in dashboard
+
+File Transfer
+
+SSH
+sudo apt update
+sudo apt install openssh-server
+sudo systemctl enable ssh
+Sudo systemctl start ssh
+sudo systemmctl status ssh
+Get ip pf both
+touch a.txt
+Realpath a.text
+hostname
+Scp (sender filde address) tce/hhome/a.txt receiver@ip:/home/receiver
+NFS
+On both vm’s :
+sudo apt update
+sudo apt install nfs-kernel-server nfs-common
+Ip a
+
+On VM1: 
+sudo mkdir -p /srv/nfsshare
+sudo chown nobody:nogroup /srv/nfsshare
+sudo chmod 777 /srv/nfsshare
+sudo nano /etc/exports
+Add inside the file:
+srv/nfsshare <VM2_IP>(rw,sync,no_subtree_check)
+sudo exportfs -a
+sudo systemctl restart nfs-kernel-server
+sudo ufw allow from <VM1 ip> to any port nfs
+
+On VM2:
+
+sudo mkdir -p /mnt/nfs_vm1
+sudo mount <VM1_IP>:/srv/nfsshare /mnt/nfs_vm1
+cd /mnt/nfs_vm1
+echo "Hello from VM2" > testfile.txt
+
+On VM1:
+cat /srv/nfsshare/testfile.txt
+echo “edited by vm1” >testfile.txt
+
+On VM2:
+cat testfile.txt
