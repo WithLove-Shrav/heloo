@@ -128,3 +128,64 @@ echo “edited by vm1” >testfile.txt
 
 On VM2:
 cat testfile.txt
+
+SHARED FOLDER:
+
+•	On host computer create a folder(D:\FileShare)
+•	Create two VMS. Shut them down.
+•	Click on settings -> shared folder -> create folder(+) 
+•	Enter folder path,folder name, check auto-mount, click OK
+•	Install guest additions on both VMs -> open Vm-> Devices -> insert guest additions
+•	Sudo sh /media/<your_username>/VBox_GAs_6.1.26/VBoxLinuxAdditions.run
+•	sudo apt install build-essential dkms perl
+•	sudo reboot
+•	Access the shared folder:
+•	sudo usermod -aG vboxsf <username(tce)> -> groups -> reboot
+•	 VM1: cd /media/sf_<foldername> -> nano a.txt
+•	VM2 : cd/media/sf_foldername -> ls -> cat a.txt
+
+
+KVM INSTALLATION
+Machine has to be in NAT
+
+egrep -c 'vmx' /proc/cpuinfo
+egrep -c 'svm' /proc/cpuinfo
+egrep -c 'lm' /proc/cpuinfo
+uname -a
+sudo apt-get install qemu-kvm
+sudo apt-get install libvirt-bin
+sudo apt-get install bridge-utils qemu-system virt-manager
+sudo nano /etc/libvirt/libvirtd.conf
+Copy paste
+listen_addr = "0.0.0.0"
+unix_sock_group = "libvirt"
+unix_sock_ro_perms = "0777"
+unix_sock_rw_perms = "0777"
+unix_sock_dir = "/var/run/libvirt"
+auth_unix_ro = "none"
+auth_unix_rw = "none"
+
+
+virsh list
+virsh
+
+sudo systemctl status libvirtd
+sudo usermod -aG libvirt $USER
+sudo reboot
+groups
+
+Search virtual machine manager
+Connect download proceed
+
+Right click on qemu -> new
+Download ubuntu 16.04 
+Frwd
+Storage -> manage (qemu-img create -f qcow2 ubuntu_vm.qcow2 10G)
+
+
+
+KVM - Create image from ISO, Image resizing and Image creation
+qemu-img create -f qcow2 ubuntu_vm.qcow2 10G
+qemu-img resize ubuntu_vm.qcow2 +10G
+qemu-img convert -O vdi ubuntu_vm.qcow2 ubuntu_vm.vdi -p
+
